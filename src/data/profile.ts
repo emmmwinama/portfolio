@@ -6,9 +6,17 @@
  * and the old personal site (emmmwinama.github.io). Items marked TODO still need your input.
  */
 
+/**
+ * Public URL of the site, used for SEO, the sitemap and link previews.
+ * Order: SITE_URL (set this once you have a custom domain), then the domain
+ * Railway generates for the service, then a local fallback.
+ */
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : "http://localhost:3000");
+
 export const site = {
-  // TODO: set to your final domain once deployed (used for SEO, sitemap, OG tags).
-  url: "https://emmmwinama.github.io",
+  url: siteUrl.replace(/\/$/, ""),
   locale: "en_US",
 };
 

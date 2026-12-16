@@ -9,7 +9,7 @@ All content lives in **`src/data/profile.ts`**. Search it for `TODO` and fill in
 - **Experience**: your roles, written as outcomes with numbers ("cut X from 2 days to 10 minutes").
 - **Projects**: problem, what you built, outcome, plus repo and live-demo links. Each project gets its own case-study page at `/projects/<slug>`.
 - **LinkedIn**: add it to `socials`, since recruiters look for it.
-- **Site URL**: set `site.url` to your final domain (used for SEO, the sitemap and social previews).
+- **Site URL**: comes from Railway automatically; set a `SITE_URL` variable if you use a custom domain.
 - **Résumé**: export a copy of your CV **without the references page, phone or address**, save it as `public/resume.pdf` and set `resumeUrl: "/resume.pdf"`. The résumé buttons stay hidden until you do.
 
 ## Design notes
@@ -25,6 +25,11 @@ npm install
 npm run dev
 ```
 
-## Deploy
+## Deploy (Railway)
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com/new) (zero config), then attach a custom domain. A custom domain reads as more professional than a default subdomain.
+1. In Railway, create a project from the GitHub repo `emmmwinama/portfolio`. Railway detects Next.js and runs `npm run build`, then `npm start`. No config file is needed: `next start` listens on Railway's `PORT`.
+2. In the service's **Settings → Networking**, click **Generate Domain** (or add your custom domain).
+3. Redeploy once after the domain exists, so the sitemap and link previews pick it up from `RAILWAY_PUBLIC_DOMAIN`.
+4. With a custom domain, set a `SITE_URL` variable (e.g. `https://emmanuelmwinama.com`) in the service's **Variables**. It takes priority.
+
+Every push to `main` deploys automatically.
