@@ -85,7 +85,7 @@ export const experience: Experience[] = [
   {
     company: "ByteBridge Systems",
     href: "https://www.bytebridgemw.tech",
-    role: "Software Developer", // TODO: confirm your title, e.g. "Founder & Lead Developer"
+    role: "Founder & Lead Developer",
     start: "2024",
     end: "Present",
     location: "Lilongwe, Malawi",
@@ -306,7 +306,7 @@ export const projects: Project[] = [
     tagline: "A farm-management SaaS that helps farmers run their farms like businesses.",
     category: "SaaS product",
     hue: 140,
-    stack: ["Web app", "SaaS"], // TODO: add the actual stack
+    stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "Flutter"],
     links: [{ label: "Visit Farmis", href: "https://farmis.bytebridgemw.tech" }, bb("farmis")],
     problem:
       "Farm information is usually scattered across notebooks, spreadsheets, receipts and memory, so it's hard for farmers to see how their farms are really performing.",
@@ -322,6 +322,16 @@ export const projects: Project[] = [
           "Labour management for permanent and temporary workers, with labour costs",
           "Cost, income and sales records",
           "Crop, field, labour, input, yield and financial reports",
+        ],
+      },
+      {
+        title: "How it's built",
+        items: [
+          "Web app in Next.js and TypeScript, with Prisma on MySQL and NextAuth for sign-in, including Google accounts",
+          "Fields are drawn on a Leaflet map, and the app works out each field's area in hectares",
+          "Charts in Recharts; interface in Tailwind CSS with shadcn/ui",
+          "Flutter mobile app for Android and iOS, using Riverpod, a local SQLite database (Drift) and flutter_map",
+          "Records and reports can be exported to PDF from the phone",
         ],
       },
     ],
