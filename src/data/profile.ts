@@ -86,7 +86,7 @@ export const experience: Experience[] = [
     company: "ByteBridge Systems",
     href: "https://www.bytebridgemw.tech",
     role: "Software Developer", // TODO: confirm your title, e.g. "Founder & Lead Developer"
-    start: "20XX", // TODO
+    start: "2024",
     end: "Present",
     location: "Lilongwe, Malawi",
     highlights: [
