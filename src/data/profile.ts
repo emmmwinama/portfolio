@@ -26,18 +26,17 @@ export const profile = {
   location: "Lilongwe, Malawi",
   availability: "Open to new opportunities", // set to "" to hide the badge
   headline:
-    "Senior Programmer at PPDA Malawi. I build procurement systems, business software and security tools.",
-  // Hero paragraphs. Keep them specific: names, numbers, places.
+    "Senior Programmer at the Public Procurement and Disposal of Assets Authority (PPDA), working on procurement systems, business software and information security.",
+  // Hero paragraphs, shown under the headline. Formal, specific: names, numbers, places.
   intro: [
-    "I'm a Senior Programmer at the Public Procurement and Disposal of Assets Authority (PPDA) in Lilongwe, Malawi.",
-    "Most of my work is procurement software. I built PPDA e-Services, which more than 50 government ministries, departments and agencies use for supplier applications and prior-review requests. Since June 2024 I've trained staff from at least 220 of those institutions on MANePS, the national e-procurement system, which went fully live in April 2026.",
-    "Outside work I build products under ByteBridge Systems, from an NGO procurement system to a farm management app.",
+    "My work centres on public procurement systems. I developed PPDA e-Services, which more than 50 ministries, departments and agencies (MDAs) use to submit supplier applications and prior-review requests. Since June 2024 I have trained staff from at least 220 institutions on MANePS, Malawi's national e-procurement system, which became fully operational in April 2026.",
+    "I am also the founder and lead developer of ByteBridge Systems, which develops business software, including a procurement system for NGOs and a farm management platform.",
   ],
   summary: [
-    "I studied Information Technology at the Polytechnic in Blantyre, where I also worked as a student assistant, preparing course material and running tutorials. After that I was a systems administration intern at Afri-Oils, then a database administrator at the Public Private Partnership Commission, on the team putting in Malawi's e-Government Procurement System.",
-    "I like the unglamorous side of business software: who approves what, which rule applies to which purchase, and what an auditor will ask for a year later. Those rules change, so I keep them in settings an administrator can edit rather than hard-coding them.",
-    "Security is the other thing I care about. I hold the ISC2 Certified in Cybersecurity credential, and several of my own apps keep all their data on the user's device on purpose.",
-    "I've also taught: Java and mobile development at the Malawi College of Accountancy, and a lot of procurement officers who had never used an e-procurement system before.",
+    "I hold a BSc in Information Technology from the University of Malawi, The Polytechnic, where I also served as a student assistant, preparing course materials and conducting tutorials. I then worked as a systems administration intern at Afri-Oils Limited and as a database administrator at the Public Private Partnership Commission, on the project that implemented Malawi's e-Government Procurement System.",
+    "Much of my work concerns the rules behind business processes: approval levels, procurement thresholds and audit requirements. Because these rules change, I design systems so that administrators can update them through configuration, without changes to the code.",
+    "I hold the ISC2 Certified in Cybersecurity credential and apply data-protection principles in the systems I build, including keeping data on the user's device where the application allows it.",
+    "I have lectured in Java and mobile application development at the Malawi College of Accountancy, and I have trained procurement officers across government in the use of e-procurement systems.",
   ],
   // Short profile used at the top of the generated CV (/cv and /cv.pdf).
   cvSummary:
@@ -145,7 +144,7 @@ export const credentials = [
     title: "Overall winner, Zindi IndabaX 2021 hackathon",
     issuer: "Zindi Africa",
     year: "2021",
-    note: "First place with a team of three. The task was to predict who in East Africa has a bank account.",
+    note: "First place in a team of three. The challenge was to predict bank account ownership across four East African countries.",
     href: "https://zindi.africa/users/emmmwinama/competitions/certificate",
   },
   {
@@ -309,7 +308,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "Flutter"],
     links: [{ label: "Visit Farmis", href: "https://farmis.bytebridgemw.tech" }, bb("farmis")],
     problem:
-      "Farm information is usually scattered across notebooks, spreadsheets, receipts and memory, so it's hard for farmers to see how their farms are really performing.",
+      "Farm information is often scattered across notebooks, spreadsheets and receipts, which makes it difficult for farmers to measure how their farms are performing.",
     solution:
       "A structured, single place to manage fields, crops, activities, workers, inputs, expenses, income, yields and reports, for farmers who want tighter operational control.",
     sections: [
@@ -325,7 +324,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "How it's built",
+        title: "Technical approach",
         items: [
           "Web app in Next.js and TypeScript, with Prisma on MySQL and NextAuth for sign-in, including Google accounts",
           "Fields are drawn on a Leaflet map, and the app works out each field's area in hectares",

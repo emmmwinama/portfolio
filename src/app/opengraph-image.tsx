@@ -17,13 +17,13 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: 80,
-          background: "#f6f4ef",
-          color: "#1c1b19",
-          borderBottom: "16px solid #2c6449",
+          background: "#0e0f11",
+          color: "#ecebe7",
+          borderBottom: "16px solid #7dd3a8",
         }}
       >
-        <div style={{ fontSize: 84, fontWeight: 600 }}>{profile.name}</div>
-        <div style={{ display: "flex", fontSize: 36, color: "#67645d", marginTop: 16 }}>
+        <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
+        <div style={{ display: "flex", fontSize: 36, color: "#9c9a93", marginTop: 16 }}>
           {`${profile.role}, ${profile.location}`}
         </div>
       </div>

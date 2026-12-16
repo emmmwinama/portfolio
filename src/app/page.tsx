@@ -3,19 +3,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { credentials, education, experience, profile, projects, site, skills } from "@/data/profile";
 
-/** CV-style row: label on the left, content on the right. */
+/** A page section with a large heading above its content. */
 function Section({ id, label, children }: { id?: string; label: string; children: ReactNode }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={id && `${id}-h`}
-      className="fade-in grid gap-x-10 gap-y-5 border-t border-rule py-14 md:grid-cols-[10rem_1fr]"
-    >
-      <h2 id={id && `${id}-h`} className="flex items-center gap-2 text-[15px] font-medium md:sticky md:top-24 md:self-start">
-        <span aria-hidden="true" className="h-px w-4 bg-accent" />
+    <section id={id} aria-labelledby={id && `${id}-h`} className="fade-in border-t border-rule py-16 sm:py-20">
+      <h2 id={id && `${id}-h`} className="text-2xl font-semibold tracking-tight sm:text-3xl">
         {label}
       </h2>
-      <div className="min-w-0">{children}</div>
+      <div className="mt-8 min-w-0">{children}</div>
     </section>
   );
 }
@@ -54,26 +49,22 @@ export default function Home() {
       />
 
       {/* Intro */}
-      <div className="relative grid gap-10 pb-16 pt-14 sm:pt-20 md:grid-cols-[1fr_15rem] md:items-start">
-        {/* A faint wash of the accent colour behind the intro, nothing more */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-8 -top-24 bottom-0 -z-10 bg-[radial-gradient(60%_70%_at_15%_20%,var(--accent-soft),transparent_70%)]"
-        />
+      <div className="grid gap-12 pb-20 pt-16 sm:pt-24 md:grid-cols-[1fr_16rem] md:items-end">
         <div>
-          {profile.availability && (
-            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1 text-[13px] text-muted">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-              Open to new roles
-            </p>
-          )}
-          <h1 className="mt-5 font-serif text-4xl font-medium tracking-tight sm:text-[3.25rem] sm:leading-[1.1]">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] text-muted">
+            <span>{profile.location}</span>
+            {profile.availability && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span className="text-accent">{profile.availability}</span>
+              </>
+            )}
+          </p>
+          <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
             {profile.name}
           </h1>
-          <p className="mt-2 text-lg text-muted">
-            {profile.role} · {profile.location}
-          </p>
-          <div className="mt-6 max-w-[36rem] space-y-4">
+          <p className="mt-6 max-w-[36rem] text-lg leading-snug sm:text-xl">{profile.headline}</p>
+          <div className="mt-6 max-w-[36rem] space-y-4 text-muted">
             {profile.intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -99,8 +90,8 @@ export default function Home() {
               ))}
           </div>
         </div>
-        <figure className="max-w-[15rem]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-rule bg-mark shadow-[0_12px_30px_-18px_rgba(0,0,0,0.45)]">
+        <figure className="max-w-[16rem]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-rule bg-mark">
             <Image
               src={profile.avatar}
               alt={`${profile.name}, standing outside in a dark suit`}
@@ -128,19 +119,21 @@ export default function Home() {
             <li key={p.slug}>
               <Link
                 href={`/projects/${p.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-surface transition-all hover:-translate-y-0.5 hover:border-fg/25 hover:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.5)]"
+                className="group flex h-full flex-col rounded-lg border border-rule bg-surface p-6 transition-colors hover:border-accent/50"
               >
-                {/* Thin colour band per project, so the cards aren't identical */}
-                <span aria-hidden="true" className="h-1" style={{ background: `hsl(${p.hue} 45% 45%)` }} />
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-[13px] text-muted">
-                    {p.category}
-                    {p.status && <span className="text-accent"> · {p.status}</span>}
-                  </p>
-                  <h3 className="mt-1 text-lg font-medium group-hover:text-accent">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{p.tagline}</p>
-                  <p className="mt-4 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
-                </div>
+                <p className="flex items-center justify-between gap-3 font-mono text-xs text-muted">
+                  <span>{p.category}</span>
+                  {p.status && <span className="text-accent">{p.status}</span>}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  {p.title}
+                  <span aria-hidden="true" className="ml-1.5 inline-block text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
+                    →
+                  </span>
+                </h3>
+                {p.client && <p className="mt-0.5 text-sm text-muted">{p.client}</p>}
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.tagline}</p>
+                <p className="mt-5 border-t border-rule pt-4 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
               </Link>
             </li>
           ))}
@@ -162,13 +155,13 @@ export default function Home() {
           ))}
         </ul>
         <p className="mt-5 text-[15px] text-muted">
-          Code for some of these is on{" "}
+          Source code for selected projects is available on{" "}
           <a href="https://github.com/emmmwinama" className="prose-link">
             GitHub
           </a>
-          . Most ByteBridge projects are also listed on{" "}
+          . ByteBridge projects are also listed on{" "}
           <a href="https://www.bytebridgemw.tech/portfolio" className="prose-link">
-            the ByteBridge site
+            the ByteBridge website
           </a>
           .
         </p>
@@ -275,7 +268,7 @@ export default function Home() {
       <Section id="contact" label="Contact">
         <div className="rounded-lg border border-rule bg-surface p-6 sm:p-8">
           <p className="max-w-[34rem] text-lg">
-            Email is the best way to reach me, whether it&apos;s about a role or one of the projects above.
+            For enquiries about employment or any of the projects above, please contact me by email.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a

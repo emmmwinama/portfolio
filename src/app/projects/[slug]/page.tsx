@@ -58,18 +58,11 @@ async function ProjectContent({
         ← Back to all work
       </Link>
 
-      <p className="mt-8 flex items-center gap-2 text-[15px] text-muted">
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full"
-          style={{ background: `hsl(${project.hue} 45% 45%)` }}
-        />
-        {project.category}
-      </p>
-      <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+      <p className="mt-10 font-mono text-[13px] text-muted">{project.category}</p>
+      <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
         {project.title}
       </h1>
-      <p className="mt-4 max-w-[38rem] text-lg text-muted">{project.tagline}</p>
+      <p className="mt-5 max-w-[38rem] text-xl leading-snug">{project.tagline}</p>
 
       <dl className="mt-8 grid max-w-[40rem] gap-y-1.5 rounded-lg border border-rule bg-surface p-5 text-[15px] sm:grid-cols-[8rem_1fr]">
         {facts.map(([k, v]) => (
@@ -94,7 +87,7 @@ async function ProjectContent({
 
       {project.image && (
         <figure className="mt-10">
-          <div className="relative aspect-[16/10] max-w-3xl overflow-hidden rounded-lg border border-rule bg-mark shadow-[0_12px_30px_-18px_rgba(0,0,0,0.45)]">
+          <div className="relative aspect-[16/10] max-w-3xl overflow-hidden rounded-lg border border-rule bg-mark">
             <Image
               src={project.image}
               alt={`Screenshot of ${project.title}`}
@@ -112,23 +105,20 @@ async function ProjectContent({
 
       <div className="mt-12 max-w-[38rem] space-y-10">
         <section>
-          <h2 className="flex items-center gap-2 font-medium">
-            <span aria-hidden="true" className="h-px w-4 bg-accent" />
+          <h2 className="text-xl font-semibold tracking-tight">
             Background
           </h2>
           <p className="mt-2">{project.problem}</p>
         </section>
         <section>
-          <h2 className="flex items-center gap-2 font-medium">
-            <span aria-hidden="true" className="h-px w-4 bg-accent" />
+          <h2 className="text-xl font-semibold tracking-tight">
             What I built
           </h2>
           <p className="mt-2">{project.solution}</p>
         </section>
         {project.sections.map((sec) => (
           <section key={sec.title}>
-            <h2 className="flex items-center gap-2 font-medium">
-              <span aria-hidden="true" className="h-px w-4 bg-accent" />
+            <h2 className="text-xl font-semibold tracking-tight">
               {sec.title}
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-accent">
@@ -139,12 +129,12 @@ async function ProjectContent({
           </section>
         ))}
         <p className="rounded-lg border border-rule bg-surface p-5 text-muted">
-          Questions about this project?{" "}
+          For further information about this project, please{" "}
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
             className="prose-link"
           >
-            Email me
+            contact me by email
           </a>
           .
         </p>
