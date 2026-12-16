@@ -5,7 +5,7 @@ export const alt = `${profile.name}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Social preview shown when the site is shared on LinkedIn, Slack, X, etc.
+// Social preview shown when the site is shared on LinkedIn, WhatsApp, Slack, etc.
 export default function Image() {
   return new ImageResponse(
     (
@@ -15,15 +15,17 @@ export default function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-end",
           padding: 80,
-          background: "radial-gradient(circle at 85% 10%, rgba(255,106,43,0.45), transparent 45%), #08080a",
-          color: "#f3f3f4",
+          background: "#f6f4ef",
+          color: "#1c1b19",
+          borderBottom: "16px solid #2c6449",
         }}
       >
-        <div style={{ fontSize: 28, color: "#ff6a2b", fontFamily: "monospace" }}>{profile.role}</div>
-        <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>{profile.name}</div>
-        <div style={{ fontSize: 34, color: "#8e8e98", marginTop: 24, maxWidth: 950 }}>{profile.headline}</div>
+        <div style={{ fontSize: 84, fontWeight: 600 }}>{profile.name}</div>
+        <div style={{ display: "flex", fontSize: 36, color: "#67645d", marginTop: 16 }}>
+          {`${profile.role}, ${profile.location}`}
+        </div>
       </div>
     ),
     size,

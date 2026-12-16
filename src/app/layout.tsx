@@ -1,25 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import "./globals.css";
 import { profile, site } from "@/data/profile";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Effects } from "@/components/Effects";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const serif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
+const serif = IBM_Plex_Serif({ variable: "--font-plex-serif", subsets: ["latin"], weight: ["400", "500"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400"] });
 
-const title = `${profile.name} · ${profile.role}`;
+const title = `${profile.name}, ${profile.role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s · ${profile.name}` },
+  title: { default: title, template: `%s | ${profile.name}` },
   description: profile.headline,
   authors: [{ name: profile.name, url: site.url }],
   alternates: { canonical: "/" },
@@ -37,38 +31,36 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#161614" },
   ],
 };
 
-// Before paint: mark JS as available (enables reveal animations) and apply the theme.
-// Dark is the default look; a visitor's explicit choice is remembered.
-const bootScript = `(function(){var e=document.documentElement;e.classList.add('js');try{var t=localStorage.getItem('theme');e.classList.toggle('dark',t?t==='dark':true)}catch(_){e.classList.add('dark')}})()`;
+// Follow the system theme unless the visitor picked one. Runs before paint.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col overflow-x-clip font-sans">
+      <body className="font-sans text-[17px] leading-relaxed">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-fg focus:px-3 focus:py-2 focus:text-bg"
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <Effects />
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

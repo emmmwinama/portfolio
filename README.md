@@ -12,14 +12,11 @@ All content lives in **`src/data/profile.ts`**. Search it for `TODO` and fill in
 - **Site URL**: set `site.url` to your final domain (used for SEO, the sitemap and social previews).
 - **Résumé**: export a copy of your CV **without the references page, phone or address**, save it as `public/resume.pdf` and set `resumeUrl: "/resume.pdf"`. The résumé buttons stay hidden until you do.
 
-## What's included
+## Design notes
 
-- Hero with availability badge, résumé download and clear calls to action
-- About, Experience timeline, Projects (cards + case-study pages), Skills, Contact
-- Light/dark theme (follows the system, remembers the visitor's choice, no flash)
-- SEO: per-page metadata, Open Graph/Twitter cards, a generated social image, `sitemap.xml`, `robots.txt`, JSON-LD `Person` structured data
-- Accessibility: semantic landmarks, skip link, visible focus styles, alt text, reduced-motion support
-- Static prerendering for fast loads; print styles hide navigation
+The site is meant to read like a well-set CV, not a template: IBM Plex type, a paper-and-ink palette that follows the system light/dark setting, one accent colour for links, and no animation. Copy is written in the first person with specific names and numbers.
+
+Also included: a case-study page per project, per-page metadata, an Open Graph image, `sitemap.xml`, `robots.txt` and JSON-LD `Person` data. It also has a skip link and visible focus styles, and it prints cleanly.
 
 ## Run locally
 

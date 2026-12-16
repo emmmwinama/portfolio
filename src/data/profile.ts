@@ -1,6 +1,6 @@
 /**
  * Single source of truth for the portfolio's content.
- * Edit this file to update the site — every section reads from here.
+ * Edit this file to update the site. Every section reads from here.
  *
  * Project content comes from the ByteBridge Systems portfolio (bytebridgemw.tech/portfolio)
  * and the old personal site (emmmwinama.github.io). Items marked TODO still need your input.
@@ -18,11 +18,18 @@ export const profile = {
   location: "Lilongwe, Malawi",
   availability: "Open to new opportunities", // set to "" to hide the badge
   headline:
-    "Senior Programmer building national e-procurement platforms, business systems and secure software, from systems analysis through to polished UI.",
+    "Senior Programmer at PPDA Malawi. I build procurement systems, business software and security tools.",
+  // Hero paragraphs. Keep them specific: names, numbers, places.
+  intro: [
+    "I'm a Senior Programmer at the Public Procurement and Disposal of Assets Authority (PPDA) in Lilongwe, Malawi.",
+    "Most of my work is procurement software. I built PPDA e-Services, which more than 50 government ministries, departments and agencies use for supplier applications and prior-review requests. Since June 2024 I've trained staff from at least 220 of those institutions on MANePS, the national e-procurement system, which went fully live in April 2026.",
+    "Outside work I build products under ByteBridge Systems, from an NGO procurement system to a farm management app.",
+  ],
   summary: [
-    "I'm a Senior Programmer at Malawi's Public Procurement and Disposal of Assets Authority (PPDA), where I build and run the systems behind public procurement. I specialise in software development, database management and cybersecurity.",
-    "My work has gone national. I built PPDA e-Services, which digitised supplier applications and procurement prior reviews for more than 50 government ministries, departments and agencies (MDAs). I've also trained over 220 MDAs on MANePS, Malawi's national e-procurement system, and supported them through its full rollout in 2026 under a World Bank programme.",
-    "Outside PPDA, through ByteBridge Systems, I design and build products end to end: procurement and lending platforms, a farm-management SaaS, marketplaces, education apps and security tooling. I start with systems analysis, put business rules in configuration rather than code, and build privacy and security in from day one.",
+    "I studied Information Technology at the Polytechnic in Blantyre, where I also worked as a student assistant, preparing course material and running tutorials. After that I was a systems administration intern at Afri-Oils, then a database administrator at the Public Private Partnership Commission, on the team putting in Malawi's e-Government Procurement System.",
+    "I like the unglamorous side of business software: who approves what, which rule applies to which purchase, and what an auditor will ask for a year later. Those rules change, so I keep them in settings an administrator can edit rather than hard-coding them.",
+    "Security is the other thing I care about. I hold the ISC2 Certified in Cybersecurity credential, and several of my own apps keep all their data on the user's device on purpose.",
+    "I've also taught: Java and mobile development at the Malawi College of Accountancy, and a lot of procurement officers who had never used an e-procurement system before.",
   ],
   email: "mwinamaemmanuel@gmail.com",
   // The CV in Downloads lists referees' personal contact details, so it is NOT published.
@@ -37,13 +44,6 @@ export const profile = {
     { label: "ByteBridge", href: "https://www.bytebridgemw.tech" },
   ],
 };
-
-/** Headline numbers shown under the hero. Keep them verifiable. */
-export const stats = [
-  { value: "220+", label: "MDAs trained on MANePS" },
-  { value: "50+", label: "MDAs on PPDA e-Services" },
-  { value: "1st", label: "Zindi IndabaX 2021" },
-];
 
 export type Experience = {
   company: string;
@@ -132,10 +132,10 @@ export const experience: Experience[] = [
 export const credentials = [
   {
     kind: "Award",
-    title: "Zindi IndabaX 2021 Hackathon: Overall Winner",
+    title: "Overall winner, Zindi IndabaX 2021 hackathon",
     issuer: "Zindi Africa",
     year: "2021",
-    note: "1st place, team of three, against a global field: ML model predicting bank-account ownership.",
+    note: "First place with a team of three. The task was to predict who in East Africa has a bank account.",
     href: "https://zindi.africa/users/emmmwinama/competitions/certificate",
   },
   {
@@ -225,16 +225,16 @@ export const projects: Project[] = [
     stack: ["Web app", "SQL"], // TODO: add the actual stack
     links: [],
     problem:
-      "Supplier applications and procurement prior reviews ran on paper, which slowed down approvals for ministries, departments and agencies and made each case hard to track.",
+      "Supplier applications and procurement prior reviews were handled on paper. Approvals were slow and it was hard to see where a given case had got to.",
     solution:
-      "An online e-Services platform that moves supplier applications and prior-review requests into a digital workflow between MDAs and the Authority.",
+      "A web system where MDAs and suppliers submit applications and prior-review requests online, and PPDA staff process them in one place.",
     sections: [
       {
-        title: "Impact",
+        title: "Where it is now",
         items: [
-          "Adopted by more than 50 MDAs",
-          "Supplier applications digitised end to end",
-          "Procurement prior reviews submitted and tracked online",
+          "Used by more than 50 MDAs",
+          "Supplier applications are submitted and processed online",
+          "Prior-review requests can be tracked by the MDA that sent them",
         ],
       },
     ],
@@ -668,36 +668,4 @@ export const education = [
     years: "2015 – 2020",
     note: "Distinction in years one to three; class representative in years three and four.",
   },
-];
-
-// What you offer: the "Capabilities" cards.
-export const services = [
-  {
-    title: "Government & business systems",
-    body: "e-Procurement, lending, commerce and marketplace platforms with configurable rules, approvals and audit trails.",
-    tags: ["Next.js", "Laravel", "Spring Boot"],
-  },
-  {
-    title: "Web & SaaS",
-    body: "Fast, content-managed websites and multi-tenant SaaS products, built to grow with the organisation.",
-    tags: ["React", "Tailwind", "PostgreSQL"],
-  },
-  {
-    title: "Mobile & offline",
-    body: "Flutter apps and installable web apps that work on any connection and keep private data on the device.",
-    tags: ["Flutter", "PWA", "SQLCipher"],
-  },
-  {
-    title: "Security & data",
-    body: "ISC2-certified. Database administration, detection engineering, log analysis and secure-by-design architecture.",
-    tags: ["Sigma", "Wazuh", "ATT&CK"],
-  },
-];
-
-// How you work: the "Process" steps.
-export const process = [
-  { title: "Analyse", body: "Map how the organisation really works: its people, rules, approvals and data." },
-  { title: "Design", body: "Shape the system and the interface together, so the UX follows the workflow." },
-  { title: "Build", body: "Ship in small, tested increments, with rules in configuration rather than code." },
-  { title: "Train & support", body: "Roll out with people, not just code. I've trained 220+ government MDAs on a national system." },
 ];

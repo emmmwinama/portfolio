@@ -2,65 +2,46 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens ---------- */
+/* Paper and ink, with one green accent. */
 :root {
-  --bg: #f4f3ef;
-  --surface: #ffffff;
-  --surface-2: #ecebe6;
-  --fg: #0c0c0e;
-  --muted: #5e5e66;
-  --border: #dddbd4;
-  --accent: #ff4f12;
-  --accent-ink: #c43a06; /* accessible accent for small text on light bg */
-  --glow: rgba(255, 79, 18, 0.16);
+  --bg: #f6f4ef;
+  --surface: #fdfcf9;
+  --fg: #1c1b19;
+  --muted: #67645d;
+  --rule: #dedad0;
+  --accent: #2c6449;
+  --accent-soft: #e3ede6;
+  --mark: #ebe6d8;
 }
 
 .dark {
-  --bg: #08080a;
-  --surface: #111114;
-  --surface-2: #17171b;
-  --fg: #f3f3f4;
-  --muted: #8e8e98;
-  --border: #222227;
-  --accent: #ff6a2b;
-  --accent-ink: #ff7a40;
-  --glow: rgba(255, 106, 43, 0.18);
+  --bg: #151513;
+  --surface: #1c1c19;
+  --fg: #e7e4dc;
+  --muted: #a09c92;
+  --rule: #302e29;
+  --accent: #8fc3a6;
+  --accent-soft: #1f2b24;
+  --mark: #262521;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-border: var(--border);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument);
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-spin-slow: spin 18s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
+  --color-accent-soft: var(--accent-soft);
+  --color-mark: var(--mark);
+  --font-sans: var(--font-plex-sans);
+  --font-serif: var(--font-plex-serif);
+  --font-mono: var(--font-plex-mono);
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(-1deg); }
-}
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(6%, -8%) scale(1.08); }
-  66% { transform: translate(-5%, 6%) scale(0.94); }
-}
-
-/* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -70,88 +51,58 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Film-grain overlay for texture */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Body links: underlined, like links used to be. */
+.prose-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 0.15s;
 }
-.dark body::after { opacity: 0.06; }
-
-/* ---------- Utilities ---------- */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+.prose-link:hover {
+  text-decoration-thickness: 2px;
 }
 
-@utility blob {
-  animation: blob 18s ease-in-out infinite;
-  filter: blur(80px);
+/* A gentle fade-up as sections scroll into view. Pure CSS: browsers without
+   scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
-
-@utility text-balance {
-  text-wrap: balance;
-}
-
-/* Spotlight card: follows the cursor via --x / --y set in JS */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 65%);
-}
-.spotlight:hover::before { opacity: 1; }
-
-/* Animated underline link */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.link-underline:hover { background-size: 100% 2px; }
-
-/* Scroll reveal: hidden only when JS runs (animated in by Effects.tsx), so content is never lost */
-.js [data-reveal] {
-  opacity: 0;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-  .js [data-reveal] {
-    opacity: 1;
+  html {
+    scroll-behavior: auto;
   }
 }
 
 @media print {
-  header, footer, .no-print, body::after { display: none !important; }
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
 }
