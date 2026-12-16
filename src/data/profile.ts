@@ -39,12 +39,14 @@ export const profile = {
     "Security is the other thing I care about. I hold the ISC2 Certified in Cybersecurity credential, and several of my own apps keep all their data on the user's device on purpose.",
     "I've also taught: Java and mobile development at the Malawi College of Accountancy, and a lot of procurement officers who had never used an e-procurement system before.",
   ],
+  // Short profile used at the top of the generated CV (/cv and /cv.pdf).
+  cvSummary:
+    "Senior Programmer with six years' experience across software development, database administration and cybersecurity, mostly on public procurement systems in Malawi. Built PPDA e-Services, now used by more than 50 government MDAs, and trained staff from at least 220 MDAs on MANePS through its national rollout. ISC2 Certified in Cybersecurity, and part of the team that won the Zindi IndabaX 2021 hackathon.",
   email: "mwinamaemmanuel@gmail.com",
-  // The CV in Downloads lists referees' personal contact details, so it is NOT published.
-  // TODO: export a copy without the references page (and phone/address), save it as public/resume.pdf, then set "/resume.pdf".
-  resumeUrl: "",
+  // Generated from this file by src/lib/cv-pdf.tsx. No referees, phone or address.
+  resumeUrl: "/cv.pdf",
   avatar: "/profile.jpg",
-  timezone: "Africa/Blantyre", // used for the live local-time chip
+  timezone: "Africa/Blantyre",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/emmmwinama/" },
     { label: "GitHub", href: "https://github.com/emmmwinama" },
