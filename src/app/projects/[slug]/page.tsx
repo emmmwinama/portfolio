@@ -53,18 +53,18 @@ async function ProjectContent({
   ];
 
   return (
-    <article className="pt-10">
+    <article className="pt-16">
       <Link href="/#work" className="text-[15px] text-muted hover:text-fg">
         ← Back to all work
       </Link>
 
-      <p className="mt-10 font-mono text-[13px] text-muted">{project.category}</p>
-      <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
+      <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{project.category}</p>
+      <h1 className="mt-3 font-serif text-5xl leading-[1.02] sm:text-7xl">
         {project.title}
       </h1>
-      <p className="mt-5 max-w-[38rem] text-xl leading-snug">{project.tagline}</p>
+      <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{project.tagline}</p>
 
-      <dl className="mt-8 grid max-w-[40rem] gap-y-1.5 rounded-lg border border-rule bg-surface p-5 text-[15px] sm:grid-cols-[8rem_1fr]">
+      <dl className="mt-8 grid max-w-[40rem] gap-y-1.5 spotlight rounded-3xl border border-rule bg-surface p-7 text-[15px] sm:grid-cols-[8rem_1fr]">
         {facts.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-muted">{k}</dt>
@@ -87,7 +87,7 @@ async function ProjectContent({
 
       {project.image && (
         <figure className="mt-10">
-          <div className="relative aspect-[16/10] max-w-3xl overflow-hidden rounded-lg border border-rule bg-mark">
+          <div className="relative aspect-[16/10] max-w-3xl overflow-hidden rounded-3xl border border-rule bg-surface-2">
             <Image
               src={project.image}
               alt={`Screenshot of ${project.title}`}
@@ -105,30 +105,30 @@ async function ProjectContent({
 
       <div className="mt-12 max-w-[38rem] space-y-10">
         <section>
-          <h2 className="text-xl font-semibold tracking-tight">
+          <h2 className="font-serif text-3xl">
             Background
           </h2>
           <p className="mt-2">{project.problem}</p>
         </section>
         <section>
-          <h2 className="text-xl font-semibold tracking-tight">
+          <h2 className="font-serif text-3xl">
             What I built
           </h2>
           <p className="mt-2">{project.solution}</p>
         </section>
         {project.sections.map((sec) => (
           <section key={sec.title}>
-            <h2 className="text-xl font-semibold tracking-tight">
+            <h2 className="font-serif text-3xl">
               {sec.title}
             </h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-accent">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-muted marker:text-accent">
               {sec.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
         ))}
-        <p className="rounded-lg border border-rule bg-surface p-5 text-muted">
+        <p className="rounded-3xl border border-rule bg-surface p-7 text-muted">
           For further information about this project, please{" "}
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
@@ -145,14 +145,14 @@ async function ProjectContent({
         className="mt-16 flex flex-wrap justify-between gap-4 border-t border-rule pt-6 text-[15px]"
       >
         {prev ? (
-          <Link href={`/projects/${prev.slug}`} className="hover:text-accent">
+          <Link href={`/projects/${prev.slug}`} className="link-underline">
             ← {prev.title}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`/projects/${next.slug}`} className="hover:text-accent">
+          <Link href={`/projects/${next.slug}`} className="link-underline">
             {next.title} →
           </Link>
         )}

@@ -2,7 +2,7 @@ import { profile } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="mt-24 flex flex-wrap justify-between gap-4 border-t border-rule py-8 text-sm text-muted">
+    <footer className="mt-4 flex flex-wrap justify-between gap-4 border-t border-rule py-8 text-sm text-muted">
       <p>
         {profile.name}, {profile.location}
       </p>

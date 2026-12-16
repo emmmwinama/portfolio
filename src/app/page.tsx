@@ -3,21 +3,28 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { credentials, education, experience, profile, projects, site, skills } from "@/data/profile";
 
-/** A page section with a large heading above its content. */
-function Section({ id, label, children }: { id?: string; label: string; children: ReactNode }) {
+/** Section with a small mono label above a large serif title. */
+function Section({ id, label, title, children }: { id?: string; label: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={id && `${id}-h`} className="fade-in border-t border-rule py-16 sm:py-20">
-      <h2 id={id && `${id}-h`} className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        {label}
+    <section id={id} aria-labelledby={id && `${id}-h`} className="fade-in py-20 sm:py-28">
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{label}</p>
+      <h2 id={id && `${id}-h`} className="mt-3 text-balance font-serif text-4xl leading-[1.05] sm:text-6xl">
+        {title}
       </h2>
-      <div className="mt-8 min-w-0">{children}</div>
+      <div className="mt-12 min-w-0">{children}</div>
     </section>
   );
 }
 
-function Chip({ children }: { children: ReactNode }) {
-  return <li className="rounded-full border border-rule bg-surface px-2.5 py-0.5 text-[13px] text-muted">{children}</li>;
+function Arrow({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={className}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
 }
+
+const card = "spotlight rounded-3xl border border-rule bg-surface";
 
 export default function Home() {
   const jsonLd = {
@@ -41,6 +48,14 @@ export default function Home() {
   const award = credentials.find((c) => c.kind === "Award");
   const certs = credentials.filter((c) => c.kind !== "Award");
 
+  // Figures taken from the experience and project records.
+  const stats = [
+    { value: "50+", label: "MDAs using PPDA e-Services" },
+    { value: "220+", label: "Institutions trained on MANePS" },
+    { value: String(projects.length), label: "Products built" },
+    { value: "1st", label: "Zindi IndabaX 2021" },
+  ];
+
   return (
     <>
       <script
@@ -49,112 +64,162 @@ export default function Home() {
       />
 
       {/* Intro */}
-      <div className="grid gap-12 pb-20 pt-16 sm:pt-24 md:grid-cols-[1fr_16rem] md:items-end">
-        <div>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] text-muted">
-            <span>{profile.location}</span>
-            {profile.availability && (
-              <>
-                <span aria-hidden="true">/</span>
-                <span className="text-accent">{profile.availability}</span>
-              </>
-            )}
-          </p>
-          <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mt-6 max-w-[36rem] text-lg leading-snug sm:text-xl">{profile.headline}</p>
-          <div className="mt-6 max-w-[36rem] space-y-4 text-muted">
-            {profile.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-3 text-[15px]">
-            <a
-              href={`mailto:${profile.email}`}
-              className="rounded-md bg-accent px-4 py-2 font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              Email me
-            </a>
-            {profile.resumeUrl && (
-              <a href={profile.resumeUrl} className="rounded-md border border-rule bg-surface px-4 py-2 transition-colors hover:border-fg/40">
-                Download CV
-              </a>
-            )}
-            {profile.socials
-              .filter((s) => s.label !== "ByteBridge")
-              .map((s) => (
-                <a key={s.href} href={s.href} className="prose-link px-1">
-                  {s.label}
-                </a>
-              ))}
-          </div>
-        </div>
-        <figure className="max-w-[16rem]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-rule bg-mark">
-            <Image
-              src={profile.avatar}
-              alt={`${profile.name}, standing outside in a dark suit`}
-              fill
-              priority
-              sizes="240px"
-              className="object-cover object-[50%_15%]"
-            />
-          </div>
-          <figcaption className="mt-2 text-xs text-muted">Photo: Alpha Creations</figcaption>
-        </figure>
-      </div>
+      <section className="relative isolate pt-20 sm:pt-28">
+        <div aria-hidden="true" className="absolute -inset-x-8 -top-32 bottom-0 -z-10 bg-grid opacity-60" />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 right-[-10%] -z-10 size-[460px] rounded-full bg-accent/15 blur-[90px]"
+        />
 
-      <Section id="about" label="About">
-        <div className="max-w-[38rem] space-y-4">
-          {profile.summary.map((p) => (
-            <p key={p}>{p}</p>
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            {profile.availability && (
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-surface/60 py-1.5 pl-2.5 pr-4 text-xs backdrop-blur">
+                <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />
+                {profile.availability}
+              </p>
+            )}
+            <p className="mt-8 font-mono text-sm uppercase tracking-[0.2em] text-muted">
+              {profile.role} · {profile.location}
+            </p>
+            <h1 className="mt-4 text-6xl font-medium leading-[0.98] tracking-tight sm:text-8xl">
+              {profile.name}
+              <span className="text-accent">.</span>
+            </h1>
+            <p className="mt-8 max-w-2xl text-balance text-lg text-muted sm:text-xl">{profile.headline}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              >
+                View selected work
+                <Arrow className="size-4 transition-transform group-hover:rotate-45" />
+              </a>
+              {profile.resumeUrl && (
+                <a
+                  href={profile.resumeUrl}
+                  className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface/60 px-6 py-3.5 text-sm font-medium backdrop-blur transition-colors hover:border-fg"
+                >
+                  Download CV
+                </a>
+              )}
+              <a href={`mailto:${profile.email}`} className="link-underline ml-2 text-sm font-medium">
+                {profile.email}
+              </a>
+            </div>
+          </div>
+
+          <figure className="relative mx-auto w-64 sm:w-72 lg:col-span-4 lg:w-full">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-rule bg-surface-2">
+              <Image
+                src={profile.avatar}
+                alt={`${profile.name}, standing outside in a dark suit`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 360px, 288px"
+                className="object-cover object-[50%_18%]"
+              />
+              <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-2xl border border-white/15 bg-black/45 px-4 py-2.5 text-xs text-white backdrop-blur-md">
+                <span>{profile.location}</span>
+                <span className="text-white/70">Photo: Alpha Creations</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        {/* Figures */}
+        <dl className="mt-24 grid grid-cols-2 border-t border-rule sm:grid-cols-4">
+          {stats.map((st) => (
+            <div
+              key={st.label}
+              className="border-b border-rule py-6 pr-4 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0"
+            >
+              <dt className="sr-only">{st.label}</dt>
+              <dd className="font-serif text-5xl italic sm:text-6xl">{st.value}</dd>
+              <dd className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted">{st.label}</dd>
+            </div>
           ))}
+        </dl>
+      </section>
+
+      <Section id="about" label="About" title="Profile">
+        <div className="grid gap-4 md:grid-cols-6">
+          <div className={`${card} p-8 sm:p-10 md:col-span-4`}>
+            <div className="space-y-5 text-lg leading-relaxed text-muted">
+              {[...profile.intro, ...profile.summary].map((p, i) => (
+                <p key={p} className={i === 0 ? "text-fg" : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="grid content-start gap-4 md:col-span-2">
+            {education.map((e) => (
+              <div key={e.school} className={`${card} p-8`}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Education</p>
+                <p className="mt-4 font-serif text-3xl leading-tight">{e.degree}</p>
+                <p className="mt-2 text-sm text-muted">
+                  {e.school}
+                  {e.years && ` · ${e.years}`}
+                </p>
+                {e.note && <p className="mt-4 border-t border-rule pt-4 text-sm text-muted">{e.note}</p>}
+              </div>
+            ))}
+            <div className="rounded-3xl bg-accent p-8 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">Currently</p>
+              <p className="mt-4 text-xl font-medium leading-snug">
+                {experience[0].role}, {experience[0].company}
+              </p>
+            </div>
+          </div>
         </div>
       </Section>
 
-      <Section id="work" label="Selected work">
-        <ul className="grid gap-4 sm:grid-cols-2">
+      <Section id="work" label="Work" title="Selected work">
+        <ul className="grid gap-4 md:grid-cols-2">
           {featured.map((p) => (
             <li key={p.slug}>
-              <Link
-                href={`/projects/${p.slug}`}
-                className="group flex h-full flex-col rounded-lg border border-rule bg-surface p-6 transition-colors hover:border-accent/50"
-              >
-                <p className="flex items-center justify-between gap-3 font-mono text-xs text-muted">
-                  <span>{p.category}</span>
-                  {p.status && <span className="text-accent">{p.status}</span>}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight">
-                  {p.title}
-                  <span aria-hidden="true" className="ml-1.5 inline-block text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
-                    →
+              <Link href={`/projects/${p.slug}`} className={`${card} group flex h-full flex-col p-7 transition-colors hover:border-accent/40`}>
+                <div className="flex items-start justify-between gap-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{p.category}</p>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full border border-rule transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                    <Arrow className="size-4 transition-transform group-hover:rotate-45" />
                   </span>
+                </div>
+                <h3 className="mt-6 font-serif text-3xl leading-tight sm:text-4xl">
+                  {p.title}
+                  {p.status && <span className="ml-3 align-middle font-sans text-xs text-accent-ink">{p.status}</span>}
                 </h3>
-                {p.client && <p className="mt-0.5 text-sm text-muted">{p.client}</p>}
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.tagline}</p>
-                <p className="mt-5 border-t border-rule pt-4 font-mono text-xs text-muted">{p.stack.join(" · ")}</p>
+                {p.client && <p className="mt-1 text-sm text-muted">{p.client}</p>}
+                <p className="mt-4 flex-1 leading-relaxed text-muted">{p.tagline}</p>
+                <ul className="mt-6 flex flex-wrap gap-1.5">
+                  {p.stack.map((t) => (
+                    <li key={t} className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[11px] text-muted">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </Link>
             </li>
           ))}
         </ul>
-      </Section>
 
-      <Section label="Other projects">
-        <ul className="divide-y divide-rule border-y border-rule">
+        <h3 className="mt-20 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Other projects</h3>
+        <ul className="mt-4 border-t border-rule">
           {others.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="border-b border-rule">
               <Link
                 href={`/projects/${p.slug}`}
-                className="group grid gap-x-4 py-3 transition-colors hover:bg-surface sm:grid-cols-[13rem_1fr] sm:px-2"
+                className="group grid items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[16rem_1fr_auto]"
               >
-                <span className="font-medium group-hover:text-accent">{p.title}</span>
+                <span className="font-serif text-2xl transition-colors group-hover:text-accent">{p.title}</span>
                 <span className="text-[15px] text-muted">{p.tagline}</span>
+                <Arrow className="hidden size-4 text-muted transition-transform group-hover:rotate-45 group-hover:text-accent sm:block" />
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-[15px] text-muted">
+        <p className="mt-6 text-[15px] text-muted">
           Source code for selected projects is available on{" "}
           <a href="https://github.com/emmmwinama" className="prose-link">
             GitHub
@@ -167,124 +232,124 @@ export default function Home() {
         </p>
       </Section>
 
-      <Section id="experience" label="Experience">
-        <ol className="relative space-y-10 border-l border-rule pl-6">
-          {experience.map((job, i) => (
-            <li key={`${job.company}-${job.start}`} className="relative">
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[29.5px] top-2 size-2.5 rounded-full border-2 border-bg ${i === 0 ? "bg-accent" : "bg-rule"}`}
-              />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="font-medium">{job.role}</h3>
-                <p className="font-mono text-xs text-muted">
-                  {job.start} to {job.end}
-                </p>
-              </div>
-              <p className="text-[15px] text-muted">
-                {job.href ? (
-                  <a href={job.href} className="prose-link">
-                    {job.company}
-                  </a>
-                ) : (
-                  job.company
-                )}
-                {job.location && `, ${job.location}`}
+      <Section id="experience" label="Experience" title="Professional experience">
+        <ol className="border-t border-rule">
+          {experience.map((job) => (
+            <li key={`${job.company}-${job.start}`} className="grid gap-x-10 gap-y-3 border-b border-rule py-10 md:grid-cols-12">
+              <p className="font-mono text-xs uppercase tracking-wider text-muted md:col-span-3">
+                {job.start} - {job.end}
               </p>
-              <ul className="mt-3 max-w-[40rem] list-disc space-y-1 pl-5 marker:text-accent">
-                {job.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+              <div className="md:col-span-9">
+                <h3 className="text-2xl font-medium tracking-tight">{job.role}</h3>
+                <p className="mt-1 text-muted">
+                  {job.href ? (
+                    <a href={job.href} className="link-underline">
+                      {job.company}
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                  {job.location && `, ${job.location}`}
+                </p>
+                <ul className="mt-5 max-w-3xl space-y-2 text-muted">
+                  {job.highlights.map((h) => (
+                    <li key={h} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section label="Education">
-        {education.map((e) => (
-          <div key={e.school}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-medium">{e.degree}</h3>
-              <p className="font-mono text-xs text-muted">{e.years}</p>
+      <Section label="Credentials" title="Certifications and awards">
+        <div className="grid gap-4 md:grid-cols-5">
+          {award && (
+            <div className="rounded-3xl bg-accent p-8 text-white md:col-span-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">Award · {award.year}</p>
+              <p className="mt-6 font-serif text-6xl italic">1st</p>
+              <h3 className="mt-4 text-xl font-medium leading-snug">{award.title}</h3>
+              {award.note && <p className="mt-3 text-white/80">{award.note}</p>}
+              {award.href && (
+                <a href={award.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4">
+                  View certificate <Arrow className="size-3.5" />
+                </a>
+              )}
             </div>
-            <p className="text-[15px] text-muted">{e.school}</p>
-            {e.note && <p className="mt-2 max-w-[38rem]">{e.note}</p>}
-          </div>
-        ))}
+          )}
+          <ul className={`${card} divide-y divide-rule px-7 md:col-span-3`}>
+            {certs.map((c) => (
+              <li key={c.title} className="flex items-baseline justify-between gap-4 py-4">
+                <span>
+                  {c.title}
+                  <span className="block text-sm text-muted">
+                    {c.issuer}
+                    {c.href && (
+                      <>
+                        {" · "}
+                        <a href={c.href} className="prose-link">
+                          verify
+                        </a>
+                      </>
+                    )}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-xs text-muted">{c.year}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
-      <Section label="Awards and certificates">
-        {award && (
-          <div className="mb-6 rounded-lg border border-accent/30 bg-accent-soft p-5">
-            <p className="font-mono text-xs text-accent">{award.year}</p>
-            <h3 className="mt-1 font-medium">{award.title}</h3>
-            <p className="mt-1 text-[15px] text-muted">{award.note}</p>
-            {award.href && (
-              <a href={award.href} className="prose-link mt-2 inline-block text-[15px]">
-                See the certificate on {award.issuer}
-              </a>
-            )}
-          </div>
-        )}
-        <ul className="space-y-2.5">
-          {certs.map((c) => (
-            <li key={c.title} className="grid grid-cols-[3.5rem_1fr] gap-x-3">
-              <span className="pt-0.5 font-mono text-xs text-muted">{c.year}</span>
-              <span>
-                {c.title}
-                <span className="text-muted">, {c.issuer}</span>
-                {c.href && (
-                  <>
-                    {" "}
-                    <a href={c.href} className="prose-link text-sm">
-                      verify
-                    </a>
-                  </>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section label="Skills">
-        <dl className="space-y-4">
+      <Section label="Skills" title="Technical skills">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((g) => (
-            <div key={g.group} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[9rem_1fr]">
-              <dt className="pt-0.5 text-[15px] text-muted">{g.group}</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-1.5">
-                  {g.items.map((s) => (
-                    <Chip key={s}>{s}</Chip>
-                  ))}
-                </ul>
-              </dd>
+            <div key={g.group} className={`${card} p-6`}>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{g.group}</h3>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {g.items.map((s) => (
+                  <li key={s} className="rounded-full bg-surface-2 px-2.5 py-1 text-[13px]">
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
+        </div>
       </Section>
 
-      <Section id="contact" label="Contact">
-        <div className="rounded-lg border border-rule bg-surface p-6 sm:p-8">
-          <p className="max-w-[34rem] text-lg">
+      <section id="contact" aria-labelledby="contact-h" className="fade-in py-20 sm:py-28">
+        <div className={`${card} overflow-hidden p-10 sm:p-16`}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Contact</p>
+          <h2 id="contact-h" className="mt-3 max-w-3xl text-balance font-serif text-4xl leading-[1.05] sm:text-6xl">
             For enquiries about employment or any of the projects above, please contact me by email.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          </h2>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
-              className="rounded-md bg-accent px-4 py-2 text-[15px] font-medium text-bg transition-opacity hover:opacity-90"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               {profile.email}
+              <Arrow className="size-4 transition-transform group-hover:rotate-45" />
             </a>
             {linkedin && (
-              <a href={linkedin.href} className="prose-link text-[15px]">
+              <a href={linkedin.href} className="link-underline text-sm font-medium">
                 LinkedIn
               </a>
             )}
+            {profile.socials
+              .filter((s) => s.label === "GitHub" || s.label === "Zindi")
+              .map((s) => (
+                <a key={s.href} href={s.href} className="link-underline text-sm font-medium">
+                  {s.label}
+                </a>
+              ))}
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }
